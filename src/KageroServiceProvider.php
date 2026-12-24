@@ -35,8 +35,6 @@ final class KageroServiceProvider extends ServiceProvider
             ]);
         }
 
-        $this->loadRoutesFrom(__DIR__.'/../routes/api.php');
-
         Inertia::disableSsr();
 
         $this->callAfterResolving(KernelContract::class, function (Kernel $kernel) {
