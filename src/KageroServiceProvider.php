@@ -30,9 +30,7 @@ final class KageroServiceProvider extends ServiceProvider
                 __DIR__.'/../config/kagero.php' => $this->app->configPath('kagero.php'),
             ], 'kagero-config');
 
-            $this->commands([
-                GenerateCommand::class,
-            ]);
+            $this->commands(GenerateCommand::class);
         }
 
         Inertia::disableSsr();

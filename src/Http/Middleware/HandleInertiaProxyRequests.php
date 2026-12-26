@@ -25,10 +25,7 @@ final class HandleInertiaProxyRequests
         $request->headers->set(Header::INERTIA, 'true');
 
         Inertia::version($request->headers->get(Header::VERSION));
-        Inertia::share([
-            'lang' => Inertia::getShared('lang') ?? fn () => str_replace('_', '-', app()->getLocale()),
-            'appearance' => Inertia::getShared('appearance') ?? $request->cookie('appearance', 'system'),
-        ]);
+        Inertia::share($this->share($request));
 
         $response = $next($request);
 
@@ -43,5 +40,16 @@ final class HandleInertiaProxyRequests
         }
 
         return $response;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function share(Request $request): array
+    {
+        return [
+            'lang' => Inertia::getShared('lang') ?? fn () => app()->getLocale() |> str_replace('_', '-', ?),
+            'appearance' => Inertia::getShared('appearance') ?? $request->cookie('appearance', 'system'),
+        ];
     }
 }

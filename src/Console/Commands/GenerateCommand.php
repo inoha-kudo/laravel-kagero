@@ -66,9 +66,11 @@ final class GenerateCommand extends Command
         foreach (array_reverse($paths) as $path) {
             foreach (array_keys($manifest) as $key) {
                 if (Path::isBasePath($path, $file = base_path($key)) && Path::hasExtension($file, $extensions)) {
+                    $component = Path::makeRelative($file, $path) |> Str::beforeLast(?, '.');
+
                     $this->vite->flush();
 
-                    $pages[Str::beforeLast(Path::makeRelative($file, $path), '.')] = $this->vite->withEntryPoints([...$entryPoints, $key])->toHtml();
+                    $pages[$component] = $this->vite->withEntryPoints([...$entryPoints, $key])->toHtml();
                 }
             }
         }
