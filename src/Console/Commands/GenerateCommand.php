@@ -53,11 +53,11 @@ final class GenerateCommand extends Command
      */
     private function pages(array $manifest): array
     {
-        /** @var list<string> $paths */
-        $paths = config('inertia.pages.paths');
-
-        /** @var list<string> $extensions */
-        $extensions = config('inertia.pages.extensions');
+        /**
+         * @var list<string> $paths
+         * @var list<string> $extensions
+         */
+        ['paths' => $paths, 'extensions' => $extensions] = config()->array('inertia.pages');
 
         $entryPoints = collect($manifest)->where('isEntry')->keys()->all();
 
