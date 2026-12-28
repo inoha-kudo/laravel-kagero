@@ -64,7 +64,7 @@ final class GenerateCommand extends Command
         $pages = [];
 
         foreach (array_reverse($paths) as $path) {
-            foreach (array_keys($manifest) as $key) {
+            foreach ($manifest as $key => $_) {
                 if (Path::isBasePath($path, $file = base_path($key)) && Path::hasExtension($file, $extensions)) {
                     $component = Path::makeRelative($file, $path) |> Str::beforeLast(?, '.');
 
