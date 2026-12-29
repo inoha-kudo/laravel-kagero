@@ -27,7 +27,7 @@ final class GenerateCommand extends Command
 
         $manifestPath = public_path('build/manifest.json');
 
-        if (! File::exists($manifestPath)) {
+        if (File::missing($manifestPath)) {
             $this->fail("Vite manifest not found at: $manifestPath");
         }
 
